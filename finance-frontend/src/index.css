@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Palette tokens ──────────────────────────────────────── */
+  --color-ink-navy:    #12172B;
+  --color-parchment:   #F7F5F0;
+  --color-emerald:     #1F6F54;
+  --color-emerald-light: #2E8B57;
+  --color-rust:        #B0413E;
+  --color-rust-light:  #C0392B;
+  --color-gold:        #C9A24B;
+  --color-slate:       #5B6472;
+  --color-slate-light: #8A95A3;
+
+  /* Surface tokens — resolved in light/dark */
+  --color-surface:     var(--color-parchment);
+  --color-surface-raised: #EDEAE4;
+  --color-border:      #D8D4CC;
+  --color-text-primary:  #12172B;
+  --color-text-secondary: #5B6472;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-display:  'Fraunces', Georgia, serif;
+  --font-sans:     'Inter', system-ui, sans-serif;
+  --font-mono:     'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-card:   0.75rem;
+}
+
+/* Dark mode overrides */
+.dark {
+  --color-surface:      #12172B;
+  --color-surface-raised: #1C2340;
+  --color-border:       #2A3352;
+  --color-text-primary:  #F7F5F0;
+  --color-text-secondary: #8A95A3;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Monospace tabular figures for numbers */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
